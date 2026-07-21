@@ -1,0 +1,30 @@
+{
+  "name": "teste-automatizado-front",
+  "version": "1.0.0",
+  "description": "Automação Playwright FRONT — somente treinaQA",
+  "license": "ISC",
+  "type": "module",
+  "scripts": {
+    "test:e2e": "playwright test --project=treinaqa",
+    "test:e2e:headed": "playwright test --headed --workers=1 --project=treinaqa",
+    "test:e2e:debug": "playwright test --debug --workers=1 --project=treinaqa",
+    "test:e2e:login:headed": "playwright test --headed --workers=1 --project=treinaqa playwright/tests/frontend/treinaqa/login.spec.ts",
+    "test:e2e:esqueci-senha:headed": "playwright test --headed --workers=1 --project=treinaqa playwright/tests/frontend/treinaqa/esqueci-senha.spec.ts",
+    "test:e2e:atualizar-dados:headed": "playwright test --headed --workers=1 --project=treinaqa playwright/tests/frontend/treinaqa/atualizar-dados.spec.ts",
+    "test:e2e:cadastro:headed": "playwright test --headed --workers=1 --project=treinaqa playwright/tests/frontend/treinaqa/cadastro.spec.ts",
+    "test:e2e:ui": "playwright test --ui --headed --project=treinaqa",
+    "test:e2e:report": "playwright show-report",
+    "lint": "eslint --fix . && prettier --write --log-level warn .",
+    "lint:check": "eslint . && prettier --check --log-level warn ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.22.0",
+    "@playwright/test": "^1.55.0",
+    "@types/node": "^22.13.10",
+    "eslint": "^10.0.3",
+    "globals": "^17.4.0",
+    "prettier": "^3.8.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.26.1"
+  }
+}

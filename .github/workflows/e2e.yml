@@ -1,0 +1,55 @@
+name: e2e-front
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  playwright:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout front
+        uses: actions/checkout@v4
+
+      - name: Checkout treinaQA host (testes-automatizados-local)
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/testes-automatizados-local
+          path: _treinaqa-host
+          # Se o local for privado, crie o secret GH_PAT com repo scope
+          token: ${{ secrets.GH_PAT || github.token }}
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install & start treinaQA
+        working-directory: _treinaqa-host/site-treinaqa
+        run: |
+          npm ci
+          npm start &
+          npx --yes wait-on http://127.0.0.1:3000/api/health -t 120000
+
+      - name: Install front deps
+        run: npm ci
+
+      - name: Install Playwright browser
+        run: npx playwright install chromium --with-deps
+
+      - name: Run front E2E
+        env:
+          TREINAQA_BASE_URL: http://127.0.0.1:3000
+          CI: true
+        run: npx playwright test --project=treinaqa --workers=1
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7

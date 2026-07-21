@@ -1,0 +1,10 @@
+node_modules/
+tsconfig.tsbuildinfo
+.idea/
+playwright-report/
+test-results/
+test-reports/
+.env
+.env.local
+playwright/.auth/
+.qodana/
